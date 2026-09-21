@@ -1,0 +1,111 @@
+-- custom
+hl.window_rule({ match = { class = "^(kitty)$" }, workspace = "1" })
+hl.window_rule({ match = { class = "^(com.mitchellh.ghostty)$" }, workspace = "1" })
+hl.window_rule({ match = { class = "^(zen)$" }, workspace = "2" })
+hl.window_rule({ match = { class = "^(md.obsidian.Obsidian)$" }, workspace = "3" })
+hl.window_rule({ match = { class = "^(com.obsproject.Studio)$" }, workspace = "7" })
+hl.window_rule({ match = { class = "^(steam)$" }, workspace = "4" })
+hl.window_rule({ match = { class = "^(discord)$" }, workspace = "3" })
+hl.window_rule({ match = { class = "^(cs2)$" }, workspace = "5" })
+hl.window_rule({ match = { class = "^(google-chrome)$" }, workspace = "8" })
+hl.window_rule({ match = { class = "^(firefox)$" }, workspace = "8" })
+hl.window_rule({ match = { class = "^(VirtualBox)$" }, workspace = "6" })
+hl.window_rule({ match = { class = "^(davinci-resolve)$" }, workspace = "7" })
+hl.window_rule({ match = { class = "^(Godot)$" }, workspace = "3" })
+-- Floating windows
+hl.window_rule({ match = { tag = "floating-window" }, float = true })
+hl.window_rule({ match = { tag = "floating-window" }, center = true })
+hl.window_rule({ match = { tag = "floating-window" }, size = { 800, 600 } })
+hl.window_rule({
+    match = {
+        class = "^(local\\.xdg-desktop-portal-gtk|local\\.sublime_text|local\\.DesktopEditors|local\\.org\\.gnome\\.Nautilus)$",
+        title = "^(Open.*Files?|Open [Ff]older.*|Save.*Files?|Save.*As|Save|All Files)",
+    },
+    tag = "+floating-window",
+})
+
+-- idleinhibit
+-- hl.window_rule({ match = { class = "([window])" }, idle_inhibit = "fullscreen" })
+
+-- CLI tools
+hl.window_rule({
+    match = {
+        class = "^(local\\.bluetui|local\\.impala|local\\.wiremix|local\\.org\\.gnome\\.NautilusPreviewer|local\\.com\\.gabm\\.satty)$",
+    },
+    float = true,
+})
+hl.window_rule({
+    match = {
+        class = "^(local\\.bluetui|local\\.impala|local\\.wiremix|local\\.org\\.gnome\\.NautilusPreviewer|local\\.com\\.gabm\\.satty)$",
+    },
+    center = true,
+})
+hl.window_rule({
+    match = {
+        class = "^(local\\.bluetui|local\\.impala|local\\.wiremix|local\\.org\\.gnome\\.NautilusPreviewer|local\\.com\\.gabm\\.satty)$",
+    },
+    size = { 800, 600 },
+})
+
+-- Floating generic class
+hl.window_rule({ match = { class = "^(local\\.floating)$" }, float = true })
+hl.window_rule({ match = { class = "^(local\\.floating)$" }, center = true })
+hl.window_rule({ match = { class = "^(local\\.floating)$" }, size = { 800, 600 } })
+
+-- Browser types
+hl.window_rule({
+    match = {
+        class = "([cC]hrom(e|ium)|[bB]rave-browser|Microsoft-edge|Vivaldi-stable|helium-browser)",
+    },
+    tag = "+chromium-based-browser",
+})
+hl.window_rule({
+    match = {
+        class = "([fF]irefox|zen|zen-browser|zen-bin|librewolf)",
+    },
+    tag = "+firefox-based-browser",
+})
+
+-- Force chromium-based browsers into a tile to deal with --app bug
+hl.window_rule({
+    match = { tag = "chromium-based-browser" },
+    tile = true,
+})
+
+-- Only a subtle opacity change, but not for video sites
+hl.window_rule({
+    match = { tag = "chromium-based-browser" },
+    opacity = "1 0.97",
+})
+hl.window_rule({
+    match = { tag = "firefox-based-browser" },
+    opacity = "1 0.97",
+})
+
+-- Some video sites should never have opacity applied to them
+-- hl.window_rule({
+--     match = {
+--         initial_title = "((?i)(?:[a-z0-9-]+\\.)*youtube\\.com_/|app\\.zoom\\.us_/wc/home)",
+--     },
+--     opacity = "1.0 1.0",
+-- })
+
+-- No transparency on media windows
+hl.window_rule({
+    match = {
+        class = "^(zoom|vlc|mpv|org\\.kde\\.kdenlive|com\\.obsproject\\.Studio|com\\.github\\.PintaProject\\.Pinta|imv|org\\.gnome\\.NautilusPreviewer)$",
+    },
+    opacity = "1 1",
+})
+
+--App specific tweaks
+
+-- Localsend
+hl.window_rule({ match = { class = "(Share|localsend)" }, float = true })
+hl.window_rule({ match = { class = "(Share|localsend)" }, center = true })
+hl.window_rule({ match = { class = "(Share|localsend)" }, size = { 500, 700 } })
+
+-- waypaper
+hl.window_rule({ match = { class = "(waypaper)" }, float = true })
+hl.window_rule({ match = { class = "(waypaper)" }, size = { 800, 600 } })
+hl.window_rule({ match = { class = "(waypaper)" }, center = true })
